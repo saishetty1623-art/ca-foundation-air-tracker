@@ -283,7 +283,7 @@ footer{text-align:center;color:var(--faint);font-size:9.5px;margin-top:24px}
 <body>
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <div class="brand"><div class="logo">CA</div><div><b>AIR Tracker</b><small>Foundation · Sep–Oct</small></div></div>
+    <div class="brand"><div class="logo">CA</div><div><b>AIR Tracker</b><small>Foundation · Sep–Nov</small></div></div>
     <div class="navlabel">Main</div>
     <div id="navmain"></div>
     <div class="navlabel">Subjects</div>
@@ -347,7 +347,7 @@ accounts:{name:"Accounting",short:"ACC",icon:"📊",c:"var(--acc)",soft:"var(--a
 qa:{name:"Quantitative Aptitude",short:"QA",icon:"🧮",c:"var(--qa)",soft:"var(--qa-soft)",ch:[["Ratio, Proportion, Indices & Logarithms","Maths · 40"],["Equations","Maths · 40"],["Linear Inequalities","Maths · 40"],["Mathematics of Finance","Maths · 40"],["Permutations & Combinations","Maths · 40"],["Sequence & Series (AP & GP)","Maths · 40"],["Sets, Relations & Functions, Limits & Continuity","Maths · 40"],["Applications of Differential & Integral Calculus","Maths · 40"],["Number Series, Coding-Decoding & Odd Man Out","LR · 20"],["Direction Tests","LR · 20"],["Seating Arrangements","LR · 20"],["Blood Relations","LR · 20"],["Statistical Description of Data & Sampling","Statistics · 40"],["Measures of Central Tendency & Dispersion","Statistics · 40"],["Probability","Statistics · 40"],["Theoretical Distributions","Statistics · 40"],["Correlation & Regression","Statistics · 40"],["Index Numbers","Statistics · 40"]]}
 };
 const T=[["06:10","07:30","law"],["09:45","10:30","eco"],["10:32","11:29","eco"],["12:01","13:29","qa"],["14:35","16:30","accounts"],["16:35","17:15","eco"],["18:31","20:00","accounts"],["20:32","21:30","law"],["21:32","22:00","qa"],["22:02","22:29","law"]];
-const START="2026-09-11",END="2026-10-30",EXAM="2027-01-15";
+const START="2026-09-26",END="2026-11-10",EXAM="2027-01-02";
 const PRACTICE_TARGET={pyq:4,mtp:2,rtp:2};
 const STREAK_HOURS_TARGET=6;
 let tab="home";
@@ -624,8 +624,8 @@ function navs(){
 function countdownRow(){
   let now = new Date();
   let todayDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  let sylDate = new Date(2026, 9, 30); // October 30, 2026
-  let examDate = new Date(2027, 0, 15); // January 15, 2027
+  let sylDate = new Date(2026, 10, 10); // November 10, 2026
+  let examDate = new Date(2027, 0, 2); // January 2, 2027
 
   let sylDays = Math.max(0, Math.ceil((sylDate - todayDate) / 86400000));
   let examDays = Math.max(0, Math.ceil((examDate - todayDate) / 86400000));
@@ -634,7 +634,7 @@ function countdownRow(){
     <div class="card section" style="display:flex; justify-content:space-between; align-items:center;">
       <div>
         <span style="font-size:10px; color:var(--muted); font-weight:800; text-transform:uppercase; letter-spacing:0.05em">Syllabus Completion</span>
-        <div style="font-size:13px; font-weight:700; margin-top:2px">30 Oct 2026</div>
+        <div style="font-size:13px; font-weight:700; margin-top:2px">10 Nov 2026</div>
       </div>
       <div style="text-align:right">
         <div style="font-size:24px; font-weight:800; line-height:1; color:var(--brand);">${sylDays}</div>
@@ -644,7 +644,7 @@ function countdownRow(){
     <div class="card section" style="display:flex; justify-content:space-between; align-items:center;">
       <div>
         <span style="font-size:10px; color:var(--muted); font-weight:800; text-transform:uppercase; letter-spacing:0.05em">CA Foundation Exam</span>
-        <div style="font-size:13px; font-weight:700; margin-top:2px">15 Jan 2027</div>
+        <div style="font-size:13px; font-weight:700; margin-top:2px">2 Jan 2027</div>
       </div>
       <div style="text-align:right">
         <div style="font-size:24px; font-weight:800; line-height:1; color:var(--acc);">${examDays}</div>
@@ -682,7 +682,7 @@ function todayCard(){
 function statsMiniRow(){
   return `<div class="statlistrow">
     <div class="card section">
-      <div class="head"><h3>This exam cycle</h3><span>50-day first coverage</span></div>
+      <div class="head"><h3>This exam cycle</h3><span>46-day first coverage</span></div>
       <div class="statlist">
         <div class="row"><div class="chip" style="background:var(--brand-soft)">🎓</div>
           <div class="rowtext"><b>Subjects in prep</b><span>Law · Eco · Accounts · Quant</span></div>
