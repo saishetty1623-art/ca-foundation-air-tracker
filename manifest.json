@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "CA Intermediate AIR Tracker",
+  "short_name": "CA Inter",
+  "description": "CA Intermediate study tracker: session log, revision dots, notes, stats and cloud sync.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#f5f6fa",
+  "theme_color": "#22c55e",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"maskable"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

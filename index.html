@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CA Intermediate — AIR Tracker</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#22c55e">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CA Inter"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<style>
+:root{--bg:#f5f6fa;--c:#fff;--l:#eceef4;--t:#171923;--m:#8a8fa3;--g:#22c55e;--gs:#e8faf0;--b:#2563eb;--w:#f59e0b;--r:#ef4444}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:14px Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.shell{display:flex;min-height:100vh}
+.side{width:230px;background:var(--c);border-right:1px solid var(--l);padding:20px 14px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;margin-bottom:22px}.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#22c55e,#16a34a);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px}
+.brand small{display:block;color:var(--m);font-size:11px}
+.nb{display:flex;gap:10px;width:100%;border:0;background:none;padding:10px;border-radius:10px;font-weight:650;color:#5b6072;margin-bottom:3px;text-align:left}
+.nb.on{background:var(--gs);color:#15803d}
+main{flex:1;min-width:0;padding:18px 22px 100px;max-width:1100px}
+h2{margin:0 0 14px;font-size:18px}h3{margin:0;font-size:14px}
+.card{background:var(--c);border:1px solid var(--l);border-radius:18px;padding:16px 18px;box-shadow:0 1px 2px #1719230a,0 6px 18px #1719230a}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-bottom:14px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:8px}.hd span,.mu{color:var(--m);font-size:11.5px}
+.arc{position:relative;width:180px;height:140px;margin:0 auto}.arc b{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:32px}
+.arc small{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--m)}
+.sl{margin-top:8px;padding:10px 12px;border-radius:12px;font-weight:700;font-size:12.5px}
+.great,.fire{background:#eafbf1;color:#15803d}.ok,.good{background:#eaf1ff;color:#1d4ed8}.risk,.meh{background:#fff6e6;color:#b45309}.fail,.bad{background:#fdecec;color:#b91c1c}
+.bar{height:12px;background:var(--l);border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.big{font-size:28px;font-weight:800}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:110px}
+input,select,textarea{width:100%;border:1px solid var(--l);background:#fafbfd;border-radius:10px;padding:9px 10px;color:var(--t)}
+label{font-size:11px;color:var(--m);font-weight:700;display:block;margin:8px 0 4px}
+.btn{border:0;background:var(--t);color:#fff;border-radius:10px;padding:10px 14px;font-weight:700;margin-top:10px}.btn.g2{background:#fff;color:var(--t);border:1px solid var(--l)}
+.ses{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--l);font-size:12.5px}
+.ses button{border:0;background:none;color:var(--r);font-size:15px}
+.fl{display:flex;gap:6px;margin-top:10px}.fl div{flex:1;text-align:center;padding:8px 0;border:1px solid var(--l);border-radius:11px;font-size:9px;font-weight:800;color:var(--m);text-transform:uppercase}
+.fl i{display:block;font-style:normal;font-size:18px;filter:grayscale(1);opacity:.3;margin-bottom:4px}
+.fl .on{background:#fff4ea;border-color:#ffe0c2}.fl .on i{filter:none;opacity:1;animation:fk 1.6s ease-in-out infinite}.fl .pe i{opacity:.5;animation:pu 1.4s infinite}
+@keyframes fk{0%,100%{transform:rotate(-3deg)}35%{transform:scale(1.1) rotate(3deg)}65%{transform:scale(.96) rotate(-2deg)}}@keyframes pu{50%{transform:scale(1.15);opacity:.8}}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}
+.chip{border:1px solid var(--l);background:#fff;border-radius:99px;padding:7px 13px;font-weight:700;font-size:12px;white-space:nowrap}
+.chip.on{color:#fff;border-color:transparent}
+.ch{padding:11px 0;border-top:1px solid var(--l)}.ch:first-child{border-top:0}
+.ct{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.dots{display:flex;gap:6px}.dot{width:30px;height:30px;border-radius:50%;border:1.5px solid #cfd3de;background:#fff;font-size:9.5px;font-weight:800;color:var(--m);padding:0}
+.dot.on{color:#fff;border-color:transparent}
+details summary{cursor:pointer;color:var(--m);font-size:11.5px;margin-top:6px}details textarea{margin-top:6px;min-height:70px}
+.pl{width:100%;display:flex;align-items:center;gap:10px;margin:6px 0;font-size:12.5px}.pl .bar{flex:1;margin:0}.pl span:first-child{width:88px;font-weight:700}.pl span:last-child{width:46px;text-align:right}
+.cols{display:flex;gap:6px;align-items:flex-end;height:110px;margin-top:8px}.cols div{flex:1;text-align:center;font-size:9.5px;color:var(--m)}.cols i{display:block;background:var(--b);border-radius:6px 6px 0 0;margin-bottom:4px;min-height:2px}
+.bn{display:none}
+#mod{position:fixed;inset:0;background:#0006;display:none;place-items:center;z-index:90;padding:20px}#mod.o{display:grid}
+#mod .card{max-width:380px;width:100%}
+#dr{position:fixed;top:0;right:0;bottom:0;width:340px;max-width:92vw;background:#fff;z-index:80;transform:translateX(105%);transition:.25s;padding:20px;border-left:1px solid var(--l);overflow:auto}#dr.o{transform:none}
+@media(max-width:800px){.side{display:none}main{padding:14px 12px 90px}
+.bn{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fffe;backdrop-filter:blur(12px);border-top:1px solid var(--l);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:40}
+.bn button{flex:1;border:0;background:none;font-size:10.5px;font-weight:700;color:var(--m);padding:5px}.bn button b{display:block;font-size:17px}.bn .on{color:#15803d}}
+@media(prefers-reduced-motion:reduce){.fl i{animation:none!important}}
+</style></head><body>
+<div class="shell"><aside class="side"><div class="brand"><div class="logo">CA</div><div><b>Inter AIR Tracker</b><small>Sep 2027 attempt</small></div></div><div id="nav"></div></aside><main id="app"></main></div>
+<div class="bn" id="bn"></div>
+<div id="mod"><div class="card"><h3 id="mq"></h3><div class="row"><button class="btn g2" id="mn">Not really</button><button class="btn" id="my">Yes, honestly</button></div></div></div>
+<aside id="dr"><div class="hd"><h3>Account &amp; sync</h3><button class="chip" id="xd">✕</button></div>
+<input id="em" type="email" placeholder="Email" autocomplete="username"><label></label><input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+<div class="row"><button class="btn g2" id="su">Sign up</button><button class="btn g2" id="li">Log in</button><button class="btn" id="lo" style="display:none">Log out</button><button class="btn" id="sy" style="display:none">Sync now</button></div>
+<p class="mu" id="as">Local only</p></aside>
+<script>
+const SUPABASE_URL="PASTE_YOUR_SUPABASE_PROJECT_URL",SUPABASE_ANON_KEY="PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+const READY=SUPABASE_URL.startsWith("https://")&&!SUPABASE_ANON_KEY.includes("PASTE_");
+const sb=READY&&window.supabase?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+/* ---- EDIT SYLLABUS HERE: "Chapter::tag". Verify against the latest ICAI study material. ---- */
+const P={
+p1:{n:"Advanced Accounting",s:"ADV",i:"📘",c:"#2563eb",m:"100",ch:["Accounting Standards (AS)","Ind AS (selected)","Financial Statements of Companies","Buy-back of Securities","Share-based Payments","Amalgamation & Reconstruction","Branch Accounts incl. Foreign Branches"]},
+p2:{n:"Corporate & Other Laws",s:"LAW",i:"⚖️",c:"#0d9488",m:"100",ch:["Preliminary & Incorporation::Part I","Prospectus & Allotment::Part I","Share Capital & Debentures::Part I","Acceptance of Deposits & Charges::Part I","Registered Office, Meetings & Resolutions::Part I","Directors, KMP & Appointments::Part I","Accounts, Audit & Dividend::Part I","Winding Up & LLP Act::Part I","Interpretation of Statutes::Part II","General Clauses Act::Part II","FEMA::Part II","Securities Laws::Part II"]},
+p3:{n:"Taxation",s:"TAX",i:"🧾",c:"#9333ea",m:"100",ch:["Basic Concepts & Residential Status::IT","Exempt Income::IT","Salaries::IT","House Property::IT","Profits & Gains of Business/Profession::IT","Capital Gains::IT","Other Sources, Clubbing & Set-off::IT","Deductions & Total Income/Tax::IT","TDS, Advance Tax & Returns::IT","GST: Supply & Charge of Tax::GST","GST: Place, Time & Value of Supply::GST","GST: Exemptions, ITC & Registration::GST","GST: Invoices, Payment & Returns::GST"]},
+p4:{n:"Cost & Management Accounting",s:"CMA",i:"🏭",c:"#d97706",m:"100",ch:["Intro to Cost Accounting","Material Cost","Employee Cost","Overheads: Absorption & ABC","Cost Sheet & Unit/Batch Costing","Job, Batch & Contract Costing","Process & Joint/By-products","Service Costing","Standard Costing","Marginal Costing","Budget & Budgetary Control"]},
+p5:{n:"Auditing & Ethics",s:"AUD",i:"🔍",c:"#e11d48",m:"100",ch:["Nature, Objectives & Scope of Audit","Audit Strategy, Planning & Programme","Risk Assessment & Internal Control","Audit Evidence & Documentation","Sampling & Analytical Procedures","Audit in Automated Environment","Audit of Items of Financial Statements","Company Audit","Completion & Review","Audit Reports","Professional Ethics"]},
+p6:{n:"FM & Strategic Mgmt",s:"FMS",i:"📈",c:"#0891b2",m:"100",ch:["Scope & Objectives of FM::FM","Types of Financing::FM","Ratio Analysis::FM","Cost of Capital & Capital Structure::FM","Leverages::FM","Capital Budgeting::FM","Dividend Decisions & Working Capital::FM","Intro to Strategic Management::SM","Strategic Analysis: External & Internal::SM","Strategic Choices::SM","Strategy Implementation & Evaluation::SM"]}};
+const DAYS=[1,3,7,9,21],START="2026-11-28",END="2027-05-15",EXAM="2027-09-01",DAY_GOAL=10,STREAK_H=6;
+const ld=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>ld(new Date()),ago=n=>{let q=new Date();q.setDate(q.getDate()-n);return ld(q)};
+const diff=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const blank=()=>({v:2,s:{},logs:{},rec:0});let st=JSON.parse(localStorage.getItem("ca_inter_v1")||"null");if(!st||st.v!==2)st=blank();
+let pushT;const save=()=>{st.ts=Date.now();localStorage.setItem("ca_inter_v1",JSON.stringify(st));clearTimeout(pushT);pushT=setTimeout(()=>{if(user)push()},1500)};
+const C=(k,i)=>((st.s[k]??={})[i]??={d:[0,0,0,0,0],n:""});
+let tab="home",pk="p1",logDate=today(),statDate=today(),range=7,user=null,openN={};
+const fm=m=>(m/60).toFixed(m%60?1:0)+"h",L=d=>st.logs[d]||[];
+const hrs=(d,k)=>L(d).filter(x=>!k||x.k===k).reduce((a,x)=>a+x.m,0)/60;
+const hr=(n,k)=>Object.keys(st.logs).filter(d=>!n||d>=ago(n-1)).reduce((a,d)=>a+hrs(d,k),0);
+const sp=k=>{let n=P[k].ch.length*5,d=P[k].ch.reduce((a,_,i)=>a+C(k,i).d.reduce((x,y)=>x+y,0),0);return Math.round(d/n*100)};
+const done=()=>Math.round(Object.keys(P).reduce((a,k)=>a+sp(k),0)/6);
+function streak(){let n=0,i=hrs(today())>=STREAK_H?0:1;while(hrs(ago(i))>=STREAK_H){n++;i++}return n}
+const TH=[[80,"great"],[60,"ok"],[40,"risk"],[0,"fail"]],COL={great:"#22c55e",ok:"#2563eb",risk:"#f59e0b",fail:"#ef4444"},TAG={great:"ON TRACK",ok:"NARROW MARGIN",risk:"AT RISK",fail:"OFF TRACK"};
+const bk=v=>TH.find(x=>v>=x[0])[1];
+const PM={great:"This pace clears the exam. Don't coast.",ok:"A pass on a good day — you need more good days.",risk:"Behind plan. One more slow week and a fail gets real.",fail:"At this pace you don't clear in September. Move now."};
+const RM={great:"AIR-range pace — keep stacking days like this.",ok:"Rank is possible, but you're not separating yet.",risk:"This is passing pace, not ranking pace.",fail:"Forget rank — even passing is shaky at this pace."};
+const TM={fire:["10 hours banked. Certified banger 🔥","Full send — today is won."],good:["On track — keep this pace.","Right where you need to be."],meh:["Behind for this hour — catch up.","Half a day isn't a full day."],bad:["Barely any hours logged — the clock isn't waiting.","Zero motion today = zero rank. Start a session now."]};
+function arc(v,c,t){const r=70,K=2*Math.PI*r,d=K*250/360,l=d*cl(v,0,100)/100,s=(x,col)=>`<circle cx="90" cy="80" r="70" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${x} ${K-x}" transform="rotate(125 90 80)"/>`;return `<div class="arc"><svg viewBox="0 0 180 140">${s(d,"#eceef4")}${s(l,c)}</svg><b>${v}%</b><small>${t}</small></div>`}
+function chances(){const tot=diff(START,END)+1,exp=cl(diff(START,today())+1,1,tot)/tot*100,pace=done()/exp,pass=Math.round(cl(pace,0,1.2)/1.2*100),a7=hr(7)/7,hs=Math.round(cl(a7/8*100,0,100));return{pass,rank:Math.round((pass+hs)/2)}}
+function todayB(){const h=hrs(today()),n=new Date(),exp=cl((n.getHours()+n.getMinutes()/60-6)/17,0,1)*DAY_GOAL,r=h/Math.max(exp,1);return h>=DAY_GOAL||r>=1.3?"fire":r>=1?"good":r>=.6?"meh":"bad"}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+/* ---- views ---- */
+function home(){const{pass,rank}=chances(),pb=bk(pass),rb=bk(rank),h=hrs(today()),tb=todayB(),cur=streak();if(cur>st.rec){st.rec=cur;save()}
+let fl="";for(let i=6;i>=0;i--){const d=ago(i),on=hrs(d)>=STREAK_H,pe=i==0&&!on;fl+=`<div class="${on?"on":""} ${pe?"pe":""}" title="${hrs(d).toFixed(1)}h"><i>${on?"🔥":"○"}</i>${new Date(d+"T00:00").toLocaleDateString("en-IN",{weekday:"short"})}</div>`}
+const ses=L(logDate);
+return `<h2>Home</h2><div class="g"><div class="card"><div class="hd"><h3>Chance to pass</h3><span>vs plan to ${END.slice(5)}</span></div>${arc(pass,COL[pb],TAG[pb])}<div class="sl ${pb}">${PM[pb]}</div></div>
+<div class="card"><div class="hd"><h3>Chance for AIR / merit rank</h3><span>progress + daily hours</span></div>${arc(rank,COL[rb],TAG[rb])}<div class="sl ${rb}">${RM[rb]}</div></div></div>
+<div class="g"><div class="card"><div class="hd"><h3>Today's performance</h3><span>${diff(today(),EXAM)} days to exam</span></div><div class="big">${h.toFixed(1)}<span class="mu"> / ${DAY_GOAL}h</span></div><div class="bar"><i style="width:${cl(h/DAY_GOAL*100,0,100)}%;background:${COL[{fire:"great",good:"ok",meh:"risk",bad:"fail"}[tb]]}"></i></div><div class="sl ${tb}">${pick(TM[tb])}</div></div>
+<div class="card"><div class="hd"><h3>Study streak</h3><span>${STREAK_H}h+ per day</span></div><div class="big">🔥 ${cur}<span class="mu"> day${cur==1?"":"s"} · record ${st.rec}</span></div><div class="fl">${fl}</div></div></div>
+<div class="card"><div class="hd"><h3>Log a study session</h3><span>no fixed timetable</span></div>
+<div class="row"><div><label>Date</label><input type="date" id="ld" value="${logDate}" max="${today()}" data-c="logDate"></div><div><label>Start</label><input type="time" id="s1"></div><div><label>Stop</label><input type="time" id="s2"></div><div><label>Paper</label><select id="sk">${Object.keys(P).map(k=>`<option value="${k}" ${k==pk?"selected":""}>${P[k].i} ${P[k].n}</option>`).join("")}</select></div></div>
+<button class="btn" data-a="add">Add session</button>
+<div style="margin-top:12px" class="mu">${logDate==today()?"Today":logDate} · ${hrs(logDate).toFixed(1)}h</div>
+${ses.map(x=>`<div class="ses"><span>${P[x.k].i} ${P[x.k].n} · ${x.s}–${x.e}</span><span>${fm(x.m)} <button data-a="del" data-id="${x.id}" aria-label="delete">✕</button></span></div>`).join("")||'<div class="mu" style="padding:8px 0">No sessions yet.</div>'}</div>`}
+function syl(){const p=P[pk];return `<h2>Syllabus</h2><div class="chips">${Object.keys(P).map(k=>`<button class="chip ${k==pk?"on":""}" style="${k==pk?"background:"+P[k].c:""}" data-a="paper" data-k="${k}">${P[k].s} · ${sp(k)}%</button>`).join("")}</div>
+<div class="card"><div class="hd"><h3>${p.i} ${p.n}</h3><span>${p.m} marks · ${sp(pk)}% done</span></div><div class="bar"><i style="width:${sp(pk)}%;background:${p.c}"></i></div>
+<div class="mu" style="margin-bottom:6px">Dots = revision on day ${DAYS.join(" · ")} after studying.</div>
+${p.ch.map((x,i)=>{const[nm,tg]=x.split("::"),c=C(pk,i),key=pk+":"+i;return `<div class="ch"><div class="ct"><div><b>${i+1}. ${nm}</b>${tg?` <span class="mu">· ${tg}</span>`:""}</div><div class="dots">${DAYS.map((d,j)=>`<button class="dot ${c.d[j]?"on":""}" style="${c.d[j]?"background:"+p.c:""}" data-a="dot" data-i="${i}" data-j="${j}" aria-label="Day ${d}">${d}</button>`).join("")}</div></div>
+<details data-key="${key}" ${openN[key]?"open":""}><summary>📝 Notes${c.n?" ✓":""}</summary><textarea data-n="${i}" placeholder="What's important to revise later?">${c.n.replace(/</g,"&lt;")}</textarea></details></div>`}).join("")}</div>`}
+function stats(){const ks=Object.keys(P),vals=ks.map(k=>hr(range===0?0:range,k)),mx=Math.max(...vals,1),tot=vals.reduce((a,b)=>a+b,0);let cols="";for(let i=6;i>=0;i--){const d=ago(i),h=hrs(d);cols+=`<div><i style="height:${cl(h/DAY_GOAL*100,2,100)}px"></i>${h.toFixed(1)}<br>${new Date(d+"T00:00").toLocaleDateString("en-IN",{weekday:"short"})}</div>`}
+const ds=L(statDate);
+return `<h2>Stats</h2><div class="chips">${[[7,"Last week"],[30,"Last month"],[0,"All time"]].map(r=>`<button class="chip ${range===r[0]?"on":""}" style="${range===r[0]?"background:#171923":""}" data-a="range" data-r="${r[0]}">${r[1]}</button>`).join("")}</div>
+<div class="g"><div class="card"><div class="hd"><h3>Hours by paper</h3><span>${tot.toFixed(1)}h total</span></div>${ks.map((k,j)=>`<div class="pl"><span>${P[k].s}</span><div class="bar"><i style="width:${vals[j]/mx*100}%;background:${P[k].c}"></i></div><span>${vals[j].toFixed(1)}h</span></div>`).join("")}</div>
+<div class="card"><div class="hd"><h3>Last 7 days</h3><span>goal ${DAY_GOAL}h</span></div><div class="cols">${cols}</div></div></div>
+<div class="card"><div class="hd"><h3>Look up a date</h3></div><input type="date" value="${statDate}" max="${today()}" data-c="statDate"><div style="margin-top:10px" class="big">${hrs(statDate).toFixed(1)}<span class="mu">h studied</span></div>
+${ds.map(x=>`<div class="ses"><span>${P[x.k].i} ${P[x.k].n} · ${x.s}–${x.e}</span><span>${fm(x.m)}</span></div>`).join("")||'<div class="mu" style="padding:8px 0">Nothing logged that day.</div>'}</div>`}
+function render(){const it=[["home","Home","🏠"],["syl","Syllabus","📚"],["stats","Stats","📊"]];
+const h=it.map(x=>`<button class="nb ${tab==x[0]?"on":""}" data-a="tab" data-t="${x[0]}">${x[2]} ${x[1]}</button>`).join("")+`<button class="nb" data-a="acct">⚙️ Account &amp; sync</button>`;
+nav.innerHTML=h;bn.innerHTML=it.map(x=>`<button class="${tab==x[0]?"on":""}" data-a="tab" data-t="${x[0]}"><b>${x[2]}</b>${x[1]}</button>`).join("")+`<button data-a="acct"><b>⚙️</b>Sync</button>`;
+app.innerHTML={home,syl,stats}[tab]()}
+/* ---- events ---- */
+function ask(q,yes){mq.textContent=q;mod.classList.add("o");my.onclick=()=>{mod.classList.remove("o");yes()};mn.onclick=()=>mod.classList.remove("o")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+if(a=="tab"){tab=b.dataset.t;render();scrollTo(0,0)}
+else if(a=="acct")dr.classList.add("o");
+else if(a=="paper"){pk=b.dataset.k;render()}
+else if(a=="range"){range=+b.dataset.r;render()}
+else if(a=="del"){st.logs[logDate]=L(logDate).filter(x=>x.id!=b.dataset.id);save();render()}
+else if(a=="add"){const s=s1.value,en=s2.value;if(!s||!en||s==en)return alert("Pick a start and a stop time.");
+(st.logs[logDate]??=[]).push({id:Date.now(),s,e:en,k:sk.value,m:(([a,b],[c,d])=>{let m=(c*60+d)-(a*60+b);return m<=0?m+1440:m})(s.split(":").map(Number),en.split(":").map(Number))});pk=sk.value;save();render()}
+else if(a=="dot"){const i=+b.dataset.i,j=+b.dataset.j,c=C(pk,i);
+if(c.d[j]){c.d[j]=0;save();render();return}
+ask(`Be honest: did you truly complete the Day ${DAYS[j]} revision of "${P[pk].ch[i].split("::")[0]}" — from memory, not just skimming?`,()=>{c.d[j]=1;save();render()})}});
+document.addEventListener("change",e=>{const t=e.target;
+if(t.dataset.c=="logDate"){logDate=t.value||today();render()}
+if(t.dataset.c=="statDate"){statDate=t.value||today();render()}
+if(t.dataset.n!=null){C(pk,+t.dataset.n).n=t.value;save()}});
+app.addEventListener("toggle",e=>{if(e.target.dataset.key)openN[e.target.dataset.key]=e.target.open},true);
+xd.onclick=()=>dr.classList.remove("o");
+/* ---- cloud sync (table: ca_inter_state) ---- */
+function ui(){as.textContent=!READY?"Add Supabase keys to enable sync":user?("Signed in: "+user.email):"Not logged in";su.style.display=li.style.display=user?"none":"";lo.style.display=sy.style.display=user?"":"none"}
+async function pull(){if(!sb||!user)return;const{data,error}=await sb.from("ca_inter_state").select("state").eq("user_id",user.id).maybeSingle();if(error)return alert("Cloud read failed: "+error.message);
+const c=data&&data.state;if(c&&c.v===2&&(c.ts||0)>(st.ts||0)){st=c;localStorage.setItem("ca_inter_v1",JSON.stringify(st));render();as.textContent="Loaded latest from cloud"}else push();sub()}
+let rt;function sub(){if(!sb||!user||rt)return;rt=sb.channel("ca_inter_"+user.id).on("postgres_changes",{event:"*",schema:"public",table:"ca_inter_state",filter:"user_id=eq."+user.id},p=>{const n=p.new&&p.new.state;
+if(n&&n.v===2&&(n.ts||0)>(st.ts||0)){st=n;localStorage.setItem("ca_inter_v1",JSON.stringify(st));if(document.activeElement.tagName!="TEXTAREA")render();as.textContent="Updated live from another device"}}).subscribe()}
+async function push(){if(!sb||!user)return;const{error}=await sb.from("ca_inter_state").upsert({user_id:user.id,state:st,updated_at:new Date().toISOString()},{onConflict:"user_id"});as.textContent=error?"Sync failed: "+error.message:"Synced just now"}
+su.onclick=async()=>{if(!sb)return alert("Add Supabase keys first.");const{error}=await sb.auth.signUp({email:em.value.trim(),password:pw.value});alert(error?error.message:"Account created. Confirm your email if required, then log in.")};
+li.onclick=async()=>{if(!sb)return alert("Add Supabase keys first.");const{data,error}=await sb.auth.signInWithPassword({email:em.value.trim(),password:pw.value});if(error)return alert(error.message);user=data.user;ui();pull()};
+lo.onclick=async()=>{await sb.auth.signOut();if(rt){sb.removeChannel(rt);rt=null}user=null;ui()};sy.onclick=push;
+if(sb)sb.auth.getSession().then(({data})=>{user=data.session?.user||null;ui();pull()});
+ui();render();
+if("serviceWorker" in navigator&&(location.protocol=="https:"||location.hostname=="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>
